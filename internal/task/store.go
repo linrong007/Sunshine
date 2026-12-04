@@ -531,8 +531,10 @@ func ResolveTaskDir(target, root string) (string, error) {
 }
 
 // ArchiveDestinationFor 返回任务归档目标：tasks/archive/YYYY-MM/<名>。
-func ArchiveDestinationFor(taskDir string) string {
-	ym := time.Now().Format("2006-01")
+// 月份取调用方给的时钟（Runner 的可注入时钟），不直接读墙钟，
+// 否则与 completedAt 等同批日期口径在跨月时会对不上。
+func ArchiveDestinationFor(taskDir string, now time.Time) string {
+	ym := now.Format("2006-01")
 	return filepath.Join(filepath.Dir(taskDir), DirArchive, ym, filepath.Base(taskDir))
 }
 

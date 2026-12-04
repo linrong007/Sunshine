@@ -1985,7 +1985,7 @@ func (r *Runner) Archive(name string, noCommit, skipBranchValidation bool) int {
 		r.errf("拒绝归档 %q：%s 不是 %s 下的任务", name, taskDir, tasksDir)
 		return 1
 	}
-	dest := ArchiveDestinationFor(taskDir)
+	dest := ArchiveDestinationFor(taskDir, r.now())
 	if _, err := os.Stat(dest); err == nil {
 		r.errf("拒绝归档 %q：归档目标已存在：%s", name, RepoRelative(r.Root, dest))
 		fmt.Fprintf(r.errOut(), "任务仍在：%s\n请先移走或重命名已归档的同名任务，再重试。\n", RepoRelative(r.Root, taskDir))
